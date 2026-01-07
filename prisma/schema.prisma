@@ -1,0 +1,25 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated"
+}
+
+
+
+
+enum TipoTransacao{
+  entrada
+  saida
+}
+
+model Transacao{
+  id String @id
+  valor Decimal
+  data DateTime
+  descricao String
+  tipo  TipoTransacao
+}
